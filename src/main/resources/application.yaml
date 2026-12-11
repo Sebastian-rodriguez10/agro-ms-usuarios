@@ -29,7 +29,7 @@ spring:
       discovery:
         register: true
         prefer-ip-address: true
-        health-check-path: /actuator/health
+        health-check-path: /usuarios/actuator/health
         health-check-interval: 10s
 
 
