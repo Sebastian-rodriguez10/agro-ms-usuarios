@@ -36,4 +36,9 @@ public class AuthController {
         return ResponseEntity.ok(response);
     }
 
+    @GetMapping("/perfil")
+    public ResponseEntity<String> perfil() {
+        return ResponseEntity.ok("Acceso permitido. Token válido.");
+    }
+
 }
