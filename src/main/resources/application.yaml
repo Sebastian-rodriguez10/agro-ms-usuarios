@@ -43,5 +43,10 @@ management:
     health:
       show-details: always
 
+security:
+  jwt:
+    secret-key: ${env.jwt.secret-key}
+    token-expiration: ${env.jwt.token-expiration}
+
 
 

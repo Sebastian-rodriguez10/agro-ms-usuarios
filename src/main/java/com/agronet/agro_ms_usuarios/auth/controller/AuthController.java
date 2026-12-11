@@ -5,6 +5,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import com.agronet.agro_ms_usuarios.auth.dto.AuthResponse;
+import com.agronet.agro_ms_usuarios.auth.dto.LoginRequest;
 import com.agronet.agro_ms_usuarios.auth.dto.RegisterRequest;
 import com.agronet.agro_ms_usuarios.auth.service.AuthService;
 
@@ -25,4 +27,13 @@ public class AuthController {
 
         return ResponseEntity.status(HttpStatus.CREATED).body("Usuario registrado correctamente");
     }
+
+    @PostMapping("/login")
+    public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest request) {
+
+        AuthResponse response = authService.login(request);
+
+        return ResponseEntity.ok(response);
+    }
+
 }
